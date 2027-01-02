@@ -65,7 +65,8 @@ defmodule OctridevClerk.Internal.Transport do
          true <- same_origin?(request.url, base) and without_credentials(request) == request do
       {:error,
        %{
-         error | advice: "The request carried no credential. Set :bearer_auth, or CLERK_SECRET_KEY in the environment."
+         error
+         | advice: "The request carried no credential. Set :bearer_auth, or CLERK_SECRET_KEY in the environment."
        }}
     else
       _signed_or_elsewhere -> {:error, error}
